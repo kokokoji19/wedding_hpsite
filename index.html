@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Wedding Invitation | Koji & Yuka</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+  :root {
+    --bg: #f7f3ee;
+    --accent: #c9a27c;
+    --accent-dark: #8b6a46;
+    --text-main: #3b3b3b;
+    --text-sub: #777;
+    --card-bg: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Yu Mincho", serif;
+    background: var(--bg);
+    color: var(--text-main);
+    line-height: 1.7;
+  }
+
+  /* ---------- HERO（表紙） ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.55)),
+      url("https://www.elc-kikaku.co.jp/column/wp-content/uploads/2018/01/sky-1024x576.jpg") center/cover no-repeat;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px 30px;
+  }
+
+  .hero-header {
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+
+  .hero-names {
+    margin-top: 40px;
+    font-size: 2.4rem;
+    letter-spacing: 0.15em;
+  }
+
+  .hero-date {
+    margin-top: 18px;
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+  }
+
+  .countdown {
+    margin-top: 40px;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    line-height: 1.6;
+  }
+
+  .countdown .num {
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin: 0 6px;
+    display: inline-block;
+  }
+
+  .hero-scroll {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    opacity: 0.8;
+  }
+
+  .hero-scroll::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 40px;
+    margin: 10px auto 0;
+    background: rgba(255,255,255,0.7);
+  }
+
+  /* ---------- MAIN ---------- */
+  main {
+    max-width: 960px;
+    margin: -40px auto 60px;
+    padding: 0 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.08);
+    padding: 40px 26px;
+    margin-bottom: 26px;
+  }
+
+  .card-header {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent-dark);
+  }
+
+  .card-subtitle {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+  }
+
+  /* ---------- 写真＋テキスト ---------- */
+  .photo-section {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .photo-section img,
+  .photo-section iframe {
+    width: 100%;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .info-list {
+    list-style: none;
+    font-size: 0.95rem;
+    padding: 0;
+    text-align: center;
+  }
+
+  .info-list li + li {
+    margin-top: 14px;
+  }
+
+  .info-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-sub);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .info-value {
+    font-size: 0.98rem;
+  }
+
+  /* ---------- スマホ最適化 ---------- */
+  @media (max-width: 768px) {
+
+    .hero-names {
+      font-size: 1.8rem;
+    }
+
+    .countdown .num {
+      font-size: 2.2rem;
+    }
+
+    .card {
+      padding: 28px 20px;
+    }
+
+    .photo-section {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    iframe {
+      height: 220px;
+    }
+
+    .info-list li {
+      margin-bottom: 10px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ---------- HERO（表紙） ---------- -->
+<section class="hero">
+  <header>
+    <div class="hero-header">Wedding Invitation</div>
+  </header>
+
+  <div>
+    <div class="hero-names">KOJI & YUKA</div>
+    <div class="hero-date">2026.03.20 FRI</div>
+
+    <div class="countdown" id="countdown"></div>
+  </div>
+
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<main>
+
+<!-- ---------- Greeting ---------- -->
+<section class="card" style="margin-top:60px;">
+  <div class="card-header">
+    <div class="card-title">Greeting</div>
+    <div class="card-subtitle">ごあいさつ</div>
+  </div>
+  <div class="intro-message" style="text-align:center;">
+    <p>
+      日頃お世話になっている皆さまに<br>
+      感謝の気持ちを込めて<br>
+      ささやかながらパーティーを<br>
+      開きたいと思っております。
+    </p>
+    <p>
+      おいそがしい時期とは存じますが<br>
+      ぜひご出席いただき<br>
+      温かく見守っていただけましたら幸いです。
+    </p>
+    <p style="margin-top:18px; letter-spacing:0.2em;">
+      晃司　＆　優香
+    </p>
+  </div>
+</section>
+
+<!-- ---------- 日時 ---------- -->
+<section class="card">
+  <div class="card-header">
+    <div class="card-title">Date & Time</div>
+    <div class="card-subtitle">日時</div>
+  </div>
+
+  <div class="photo-section">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczN4WKS6jwXVMESw576RYMfOJgpE9QNDknUbgy6sBhez2-rYJA0YGUfW-42YIiQ1SdKueqqZuE59s0OptpU_auHo9ASeSVkewQkEQjEQwESb3sVjdtkO91geaXBgIHGjgbfcgGDmB0epuKWTFKLfgAOg6A=w1742-h1307-s-no-gm?authuser=0">
+
+    <ul class="info-list">
+      <li>
+        <span class="info-label">Date</span>
+        <span class="info-value">2026年3月20日（金）</span>
+      </li>
+
+      <li>
+        <span class="info-label">Place</span>
+        <span class="info-value">森の邸宅 彩音</span>
+      </li>
+
+      <li>
+        <span class="info-label">Time</span>
+        <span class="info-value">11時撮影開始</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ---------- スケジュール ---------- -->
+<section class="card">
+  <div class="card-header">
+    <div class="card-title">Schedule</div>
+    <div class="card-subtitle">スケジュール</div>
+  </div>
+
+  <div class="photo-section">
+    <img src="https://lh3.googleusercontent.com/pw/AP1GczPSYUihOIiwr-IrDJX0E7GtDoW-g2pyIYChmbF2JRUHjkLWTxffd1Q-ATytniBdKoRq5wjlTKY4Zr9baCFHa7IxBM3RsWJk_z0rtHlagdZnNIb22XeHKmBPmDoYli0TzTIA2eZ7ZbrMo99fMrdOW9aFIg=w872-h1307-s-no-gm?authuser=0">
+
+    <div style="text-align:center;">
+      <ul class="info-list">
+        <li><span class="info-label">11:00</span><span class="info-value">会場集合</span></li>
+        <li><span class="info-label">11:00〜12:00</span><span class="info-value">写真撮影</span></li>
+
+        <p style="margin-top:6px; margin-bottom:14px; font-size:0.9rem; color:var(--text-sub);">
+          撮影時間の最後に親族みんなで写真を撮ります！
+        </p>
+
+        <li><span class="info-label">12:15</span><span class="info-value">食事開始</span></li>
+        <li><span class="info-label">14:15</span><span class="info-value">お開き</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- アクセス ---------- -->
+<section class="card">
+  <div class="card-header">
+    <div class="card-title">Access</div>
+    <div class="card-subtitle">アクセス</div>
+  </div>
+
+  <div class="photo-section">
+    <iframe
+      src="https://www.google.com/maps?q=岡山県岡山市中区湊1344-56&output=embed"
+      width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+    </iframe>
+
+    <ul class="info-list">
+      <li>
+        <span class="info-label">Venue</span>
+        <span class="info-value">
+          森の邸宅 彩音<br>
+          岡山県岡山市中区湊1344-56
+        </span>
+      </li>
+      <li>
+        <span class="info-label">Distance</span>
+        <span class="info-value">JR岡山駅より車で約20分</span>
+      </li>
+      <li>
+        <span class="info-label">Car</span>
+        <span class="info-value">専用駐車場あり（無料）</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer style="text-align:center; font-size:0.75rem; color:var(--text-sub); padding:20px;">
+  <div style="letter-spacing:0.3em;">K & Y</div>
+  <div>Thank you for sharing this day with us.</div>
+</footer>
+
+<script>
+  const countdownEl = document.getElementById("countdown");
+  const weddingDate = new Date("2026-03-20T00:00:00");
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = weddingDate - now;
+
+    if (diff <= 0) {
+      countdownEl.textContent = "TODAY IS THE WEDDING DAY";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    countdownEl.innerHTML =
+      `COUNTDOWN<br>
+       <span class="num">${days}</span>days 
+       <span class="num">${hours}</span>hours 
+       <span class="num">${minutes}</span>min 
+       <span class="num">${seconds}</span>sec`;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
